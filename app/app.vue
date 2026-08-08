@@ -73,13 +73,9 @@ const imoveis: Imovel [] = [
       ]"
     />
 
-    <SectionsProvaSocial
-        title="Quem já confiou, aprova"
-        :depoimentos="[
-    { nome: 'Ana Costa', cargo: 'Dona, Salão Bella', foto: 'https://i.pravatar.cc/150?img=1', texto: 'Triplicamos os agendamentos em 2 semanas.', nota: 5 },
-    { nome: 'Marcos Lima', cargo: 'Gestor de Tráfego', foto: 'https://i.pravatar.cc/150?img=2', texto: 'A LP converteu muito mais que a anterior.', nota: 5 },
-    { nome: 'Julia Prado', cargo: 'Dona, Studio Fit', foto: 'https://i.pravatar.cc/150?img=3', texto: 'Carregamento rápido fez diferença nos anúncios.', nota: 4 },
-  ]"
+    <SectionsImoveis
+        title="Nossos Imóveis"
+        :imoveis="imoveis"
     />
     <SectionsAutoridade
         title="Por que confiar na gente?"
