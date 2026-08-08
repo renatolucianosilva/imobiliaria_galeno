@@ -7,15 +7,54 @@ useSeoMeta({
   ogImage: 'https://media.istockphoto.com/id/1501103626/pt/foto/defocused-background-image-of-a-spacious-hallway-in-a-modern-office.jpg?s=612x612&w=0&k=20&c=sfd7Rf6Vjsx3Mx0PnaAA-iBPRBicW8raXj5xlVPzrUA=',
   twitterCard: 'summary_large_image',
 })
+
+interface Imovel {
+  nome: string
+  tipo: 'Compra' | 'Aluguel'
+  descricao: string
+  fotos: string[]
+}
+
+const imoveis: Imovel [] = [
+  {
+    nome: 'Residencial Vista Verde',
+    tipo: 'Compra',
+    descricao: 'Cassa 3 quartos, condominio fechado',
+    fotos: [
+      'https://i.pravatar.cc/600?img=11',
+      'https://i.pravatar.cc/600?img=12',
+      'https://i.pravatar.cc/600?img=13',
+    ],
+  },
+  {
+    nome: 'Apartamento Jerdim das Flores',
+    tipo: 'Compra',
+    descricao: 'Apt 2 quartos, 65m², varanda gourmet',
+    fotos: [
+      'https://i.pravatar.cc/600?img=21',
+      'https://i.pravatar.cc/600?img=22'
+    ],
+  },
+  {
+    nome: 'Escritorio no Centro',
+    tipo: 'Aluguel',
+    descricao: 'Escritorio mobiliado, no centro da cidade',
+    fotos:[
+        'https://i.pravatar.cc/600?img=31',
+        'https://i.pravatar.cc/600?img=32',
+        'https://i.pravatar.cc/600?img=33',
+    ]
+  }
+]
 </script>
 <template>
   <div>
     <SectionsHero
-      title=""
-      sub-title=""
-      cta-text="Quero encontrar meu imóvel!"
-      background-image="/imagens/hero_image.png"
-      background-image-mobile="/imagens/hero_image_mobile.png"
+        title=""
+        sub-title=""
+        cta-text="Quero encontrar meu imóvel!"
+        background-image="/imagens/hero_image.png"
+        background-image-mobile="/imagens/hero_image_mobile.png"
     />
     <SectionsProblema
         title="Cansado de perder oportunidades no mercado imobiliário?"
@@ -65,6 +104,6 @@ useSeoMeta({
         cta-text="Falar no WhatsApp"
         cta-link="https://wa.me/5500000000000"
     />
-    <UiFooter />
+    <UiFooter/>
   </div>
 </template>
