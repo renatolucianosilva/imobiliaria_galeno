@@ -12,8 +12,6 @@ interface Props {
   imoveis: Imovel[]
 }
 
-defineProps<Props>()
-
 const props = defineProps<Props>()
 
 const imovelAberto = ref<number | null>(null)
@@ -29,6 +27,20 @@ function fecharModal() {
 }
 
 const imovelSelecionado = computed(() => imovelAberto.value !== null ? props.imoveis[imovelAberto.value] : null)
+
+function fotoAnterior() {
+  if (!imovelSelecionado.value) return
+  fotoAtual.value = fotoAtual.value === 0
+      ? imovelSelecionado.value.fotos.length - 1
+      : fotoAtual.value - 1
+}
+
+function proximaFoto() {
+  if (!imovelSelecionado.value) return
+  fotoAtual.value = fotoAtual.value === imovelSelecionado.value.fotos.length - 1
+      ? 0
+      : fotoAtual.value + 1
+}
 
 </script>
 
@@ -63,36 +75,62 @@ const imovelSelecionado = computed(() => imovelAberto.value !== null ? props.imo
           <p class="font-semibold">{{ imovel.nome }}</p>
           <p class="mt-1 text-sm text-gray-500">{{ imovel.descricao }}</p>
         </div>
-        <Teleport to="body">
-          <div
-              v-if="imovelSelecionado"
-              class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-              @click.self="fecharModal"
-          >
-            <div class="relative w-full max-w-2xl rounded-lg bg-white p-4">
-              <button
-                  type="button"
-                  class="absolute right-3 top-3 text-2xl text-gray-500 hover:text-gray-800"
-                  @click="fecharModal"
-              >
-                ×
-              </button>
-
-              <NuxtImg
-                  :src="imovelSelecionado.fotos[fotoAtual]"
-                  :alt="imovelSelecionado.nome"
-                  class="mx-auto max-h-[70vh] w-full rounded object-contain"
-              />
-
-              <p class="mt-4 text-center font-semibold">
-                {{ imovelSelecionado.nome }}
-              </p>
-            </div>
-          </div>
-        </Teleport>
 
       </button>
     </div>
+
+    <Teleport to="body">
+      <div
+          v-if="imovelSelecionado"
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          @click.self="fecharModal"
+      >
+        <div class="relative w-full max-w-2xl rounded-lg bg-white p-4">
+
+          <button
+              type="button"
+              class="absolute right-3 top-3 text-2xl text-gray-500 hover:text-gray-800"
+              @click="fecharModal"
+          >
+            ×
+          </button>
+
+
+          <div class="relative flex items-center justify-center">
+
+            <button
+                v-if="imovelSelecionado.fotos.length > 1"
+                type="button"
+                class="absolute left-2 rounded-full bg-black/50 px-3 py-2 text-xl text-white hover:bg-black/70"
+                @click="fotoAnterior"
+            >
+              ‹
+            </button>
+
+            <NuxtImg
+                :src="imovelSelecionado.fotos[fotoAtual]"
+                :alt="imovelSelecionado.nome"
+                class="mx-auto max-h-[70vh] w-full rounded object-contain"
+            />
+
+
+            <button
+                v-if="imovelSelecionado.fotos.length > 1"
+                type="button"
+                class="absolute right-2 rounded-full bg-black/50 px-3 py-2 text-xl text-white hover:bg-black/70"
+                @click="proximaFoto"
+            >
+              ›
+            </button>
+          </div>
+
+          <p class="mt-4 text-center font-semibold">
+            {{ imovelSelecionado.nome }}
+          </p>
+        </div>
+      </div>
+    </Teleport>
+
 
   </section>
 
