@@ -1,35 +1,42 @@
 <script setup lang="ts">
-interface Estatistica {
-  valor: string
-  label: string
-}
-
 interface Props {
   title: string
+  nome: string
+  creci: string
+  foto: string
   descricao: string
-  estatisticas: Estatistica[]
 }
 
 defineProps<Props>()
 </script>
 
 <template>
-  <section id="autoridade" class="bg-gray-900 px-4 py-16 text-white md:px-16">
-    <UiSectionTitle :title="title" />
+  <section id="autoridade" class="bg-brand-dark px-4 py-16 text-brand-cream md:px-16">
 
-    <p class="mx-auto mt-4 max-w-2xl text-center text-gray-300">
-      {{ descricao }}
-    </p>
+    <UiSectionTitle :title="title"/>
+    <div class="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-8 text-center md:flex-row md:text-left">
 
-    <div class="mx-auto mt-10 grid max-w-3xl gap-6 text-center md:grid-cols-3">
-      <div v-for="(estatistica, index) in estatisticas" :key="index">
-        <p class="text-3xl font-bold md:text-4xl">{{ estatistica.valor }}</p>
-        <p class="mt-1 text-sm text-gray-400">{{ estatistica.label }}</p>
+      <NuxtImg
+          :src="foto"
+          :alt="nome"
+          width="500"
+          height="667"
+          class="mx-auto aspect-[3/4] w-full max-w-sm rounded-2xl object-cover shadow-lg"
+      />
+
+      <div>
+        <p class="text-2xl font-bold text-brand-gold-light md:text-3xl">{{ nome }}</p>
+        <p class="mt-1 text-sm font-medium text-brand-gold">CRECI {{ creci }}</p>
+        <div class="mx-auto my-4 h-px w-16 bg-brand-gold md:mx-0" />
+        <p class="text-brand-muted">{{ descricao }}</p>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+</style>
 
+
+<style scoped>
 </style>

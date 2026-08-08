@@ -15,14 +15,14 @@ withDefaults(defineProps<Props>(),
 </script>
 
 <template>
-  <section id="contato" class="bg-blue-600 px-4 py-16 text-center text-white md:px-16">
+  <section id="contato" class="bg-brand-dark px-4 py-16 text-center text-brand-cream md:px-16">
     <UiSectionTitle :title="title" />
-    <p class="mx-auto mt-4 max-w-xl text-blue-100 md:text-lg">
+    <p class="mx-auto mt-4 max-w-xl text-brand-muted md:text-lg">
       {{ subTitle }}
     </p>
     <a
         :href="ctaLink"
-        class="mt-8 inline-block rounded-lg bg-white px-8 py-4 text-lg font-semibold text-blue-600 transition hover:bg-blue-50"
+        class="mt-8 inline-block rounded-lg bg-brand-gold px-8 py-4 text-lg font-semibold text-brand-dark transition hover:bg-brand-gold-light"
     >
       {{ ctaText }}
     </a>

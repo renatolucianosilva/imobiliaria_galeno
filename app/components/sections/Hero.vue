@@ -17,7 +17,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
   <section id="hero"
-  class="flex flex-col items-center overflow-hidden bg-gray-950
+  class="flex flex-col items-center overflow-hidden bg-brand-dark
   px-4 text-center md:text-left">
     <picture class="block w-full">
       <source
@@ -33,18 +33,18 @@ withDefaults(defineProps<Props>(), {
       >
     </picture>
     <div v-if="title || subTitle" class="max-w-xl pt-8">
-      <h1 v-if="title" class="text-3xl font-bold leading-tight text-white md:text-5xl">
+      <h1 v-if="title" class="text-3xl font-bold leading-tight text-brand-cream md:text-5xl">
       {{ title }}
       </h1>
-      <p v-if="subTitle" class="mt-4 text-lg text-gray-200 md:text-xl">
+      <p v-if="subTitle" class="mt-4 text-lg text-brand-muted md:text-xl">
         {{ subTitle }}
       </p>
     </div>
     <a
         :href="ctaLink"
         class="my-8 inline-block rounded-lg
-        bg-blue-600 px-8 py-4 text-lg font-semibold text-white
-        transition hover:bg-blue-700"
+        bg-brand-gold px-8 py-4 text-lg font-semibold text-brand-dark
+        transition hover:bg-brand-gold-light"
     >
       {{ ctaText }}
     </a>

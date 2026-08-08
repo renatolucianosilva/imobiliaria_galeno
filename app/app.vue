@@ -1,10 +1,10 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Nome do Negócio — Proposta de valor em poucas palavras',
-  description: 'Descrição curta e persuasiva da oferta, até uns 155 caracteres pra não cortar no Google.',
-  ogTitle: 'Nome do Negócio — Proposta de valor em poucas palavras',
-  ogDescription: 'Mesma descrição persuasiva, usada quando o link é compartilhado no WhatsApp/Facebook.',
-  ogImage: 'https://media.istockphoto.com/id/1501103626/pt/foto/defocused-background-image-of-a-spacious-hallway-in-a-modern-office.jpg?s=612x612&w=0&k=20&c=sfd7Rf6Vjsx3Mx0PnaAA-iBPRBicW8raXj5xlVPzrUA=',
+  title: 'Galeno Corretor — Compre, Venda e Alugue seu Imóvel com Segurança',
+  description: 'Encontre o lar ideal para sua família ou faça o melhor negócio ao vender e alugar seu imóvel. Atendimento especializado e assessoria completa.',
+  ogTitle: 'Galeno Corretor — Compre, Venda e Alugue seu Imóvel com Segurança',
+  ogDescription: 'Encontre o lar ideal para sua família ou faça o melhor negócio ao vender e alugar seu imóvel. Atendimento especializado e assessoria completa.',
+  ogImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',
   twitterCard: 'summary_large_image',
 })
 
@@ -19,30 +19,32 @@ const imoveis: Imovel [] = [
   {
     nome: 'Residencial Vista Verde',
     tipo: 'Compra',
-    descricao: 'Cassa 3 quartos, condominio fechado',
+    descricao: 'Casa alto padrão.',
     fotos: [
-      'https://i.pravatar.cc/600?img=11',
-      'https://i.pravatar.cc/600?img=12',
-      'https://i.pravatar.cc/600?img=13',
+      'https://imgbr.imovelwebcdn.com/avisos/resize/2/30/40/20/41/76/1200x1200/6938498745.jpg?isFirstImage=true',
+      'https://imgbr.imovelwebcdn.com/avisos/resize/2/30/40/20/41/76/1200x1200/6938498741.jpg',
+      'https://imgbr.imovelwebcdn.com/avisos/resize/2/30/40/20/41/76/1200x1200/6938498738.jpg',
+        'https://imgbr.imovelwebcdn.com/avisos/resize/2/30/40/20/41/76/1200x1200/6938498731.jpg'
     ],
   },
   {
-    nome: 'Apartamento Jerdim das Flores',
+    nome: 'Apartamento Jardim das Flores',
     tipo: 'Compra',
     descricao: 'Apt 2 quartos, 65m², varanda gourmet',
     fotos: [
-      'https://i.pravatar.cc/600?img=21',
-      'https://i.pravatar.cc/600?img=22'
+      'https://imgbr.imovelwebcdn.com/avisos/resize/2/30/15/34/94/18/1200x1200/5766313353.jpg?isFirstImage=true',
+      'https://imgbr.imovelwebcdn.com/avisos/resize/2/30/15/34/94/18/1200x1200/5766313354.jpg',
+      'https://imgbr.imovelwebcdn.com/avisos/resize/2/30/15/34/94/18/1200x1200/5766313377.jpg'
     ],
   },
   {
     nome: 'Escritorio no Centro',
     tipo: 'Aluguel',
     descricao: 'Escritorio mobiliado, no centro da cidade',
-    fotos:[
-        'https://i.pravatar.cc/600?img=31',
-        'https://i.pravatar.cc/600?img=32',
-        'https://i.pravatar.cc/600?img=33',
+    fotos: [
+      'https://evc.work/assets/uploads/photo-57.jpg',
+      'https://evc.work/assets/uploads/photo-58.jpg',
+      'https://evc.work/assets/uploads/photo-82.jpg',
     ]
   }
 ]
@@ -78,25 +80,24 @@ const imoveis: Imovel [] = [
         :imoveis="imoveis"
     />
     <SectionsAutoridade
-        title="Por que confiar na gente?"
-        descricao="Já ajudamos dezenas de negócios locais a transformar tráfego pago em clientes reais."
-        :estatisticas="[
-    { valor: '150+', label: 'Clientes atendidos' },
-    { valor: '5 anos', label: 'De mercado' },
-    { valor: '4.9/5', label: 'Avaliação média' },
-  ]"
+        title="Conheça seu corretor."
+        nome="Rômulo Cordeiro Galeno"
+        creci="CRECI - 0125554"
+        foto="/imagens/imagem_pessoal.png"
+        descricao="Conectando pessoas ao imóvel certo, com atendimento próximo e transparente do início ao fim."
+
     />
     <SectionsFaq
         title="Perguntas Frequentes"
         :perguntas="[
-    { pergunta: 'Quanto tempo leva pra ficar pronta?', resposta: 'Em média 3 a 5 dias úteis, dependendo do escopo.' },
-    { pergunta: 'Preciso ter hospedagem própria?', resposta: 'Não, o deploy é feito na Vercel, com plano gratuito.' },
-    { pergunta: 'A LP funciona bem no celular?', resposta: 'Sim, é construída mobile-first desde a base.' },
-  ]"
+          { pergunta: 'Como faço para colocar meu imóvel para vender, alugar ou avaliar?', resposta: 'Basta clicar no botão do WhatsApp e falar diretamente com nossa equipe. Realizamos uma avaliação sem compromisso.' },
+          { pergunta: 'Vocês cuidam de toda a documentação da compra e venda?', resposta: 'Sim, oferecemos assessoria jurídica completa para garantir segurança em todas as etapas do contrato.' },
+          { pergunta: 'Como funcionam as visitas aos imóveis?', resposta: 'Você pode agendar presencialmente com um corretor ou solicitar um tour virtual guiado de forma rápida e prática.' },
+      ]"
     />
     <SectionsCta
-        title="Pronto pra sua LP começar a converter?"
-        sub-title="Fale agora e receba uma proposta personalizada pro seu negócio."
+        title="Pronto para fazer o melhor negócio imobiliário?"
+        sub-title="Fale agora com nossa equipe para comprar, vender ou alugar com total segurança."
         cta-text="Falar no WhatsApp"
         cta-link="https://wa.me/5500000000000"
     />

@@ -46,7 +46,7 @@ function proximaFoto() {
 
 <template>
 
-  <section id="imoveis" class="px-4 py-16 md:px-16">
+  <section id="imoveis" class="bg-brand-charcoal px-4 py-16 text-brand-cream md:px-16">
     <UiSectionTitle :title="title"/>
     <div class="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
       <button
@@ -54,7 +54,7 @@ function proximaFoto() {
           :key="index"
           type="button"
           @click="abrirImovel(index)"
-          class="overflow-hidden rounded-lg border text-left transition hover:shadow-lg"
+          class="overflow-hidden rounded-lg bg-brand-card text-left transition hover:shadow-lg"
       >
         <div class="relative">
           <NuxtImg
@@ -65,15 +65,14 @@ function proximaFoto() {
               class="h-56 w-full object-cover "
           />
           <span
-              class="absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white"
-              :class="imovel.tipo === 'Compra' ? 'bg-blue-600' : 'bg-emerald-600'"
+              class="absolute right-3 top-3 rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-dark"
           >
               {{ imovel.tipo }}
             </span>
         </div>
         <div class="p-4">
-          <p class="font-semibold">{{ imovel.nome }}</p>
-          <p class="mt-1 text-sm text-gray-500">{{ imovel.descricao }}</p>
+          <p class="font-semibold text-brand-cream">{{ imovel.nome }}</p>
+          <p class="mt-1 text-sm text-brand-muted">{{ imovel.descricao }}</p>
         </div>
 
       </button>
@@ -85,11 +84,11 @@ function proximaFoto() {
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
           @click.self="fecharModal"
       >
-        <div class="relative w-full max-w-2xl rounded-lg bg-white p-4">
+        <div class="relative w-full max-w-2xl rounded-lg bg-brand-card p-4 text-brand-cream">
 
           <button
               type="button"
-              class="absolute right-3 top-3 text-2xl text-gray-500 hover:text-gray-800"
+              class="absolute right-3 top-3 text-2xl text-brand-muted hover:text-brand-cream"
               @click="fecharModal"
           >
             ×
@@ -101,7 +100,7 @@ function proximaFoto() {
             <button
                 v-if="imovelSelecionado.fotos.length > 1"
                 type="button"
-                class="absolute left-2 rounded-full bg-black/50 px-3 py-2 text-xl text-white hover:bg-black/70"
+                class="absolute left-2 rounded-full bg-brand-dark/70 px-3 py-2 text-xl text-brand-gold hover:bg-brand-dark"
                 @click="fotoAnterior"
             >
               ‹
@@ -117,14 +116,14 @@ function proximaFoto() {
             <button
                 v-if="imovelSelecionado.fotos.length > 1"
                 type="button"
-                class="absolute right-2 rounded-full bg-black/50 px-3 py-2 text-xl text-white hover:bg-black/70"
+                class="absolute right-2 rounded-full bg-brand-dark/70 px-3 py-2 text-xl text-brand-gold hover:bg-brand-dark"
                 @click="proximaFoto"
             >
               ›
             </button>
           </div>
 
-          <p class="mt-4 text-center font-semibold">
+          <p class="mt-4 text-center font-semibold text-brand-cream">
             {{ imovelSelecionado.nome }}
           </p>
         </div>
