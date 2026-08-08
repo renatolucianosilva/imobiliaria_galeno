@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const { app } = useRuntimeConfig()
+const asset = (path: string) => app.baseURL.replace(/\/$/, '') + path
+
 useSeoMeta({
   title: 'Galeno Corretor — Compre, Venda e Alugue seu Imóvel com Segurança',
   description: 'Encontre o lar ideal para sua família ou faça o melhor negócio ao vender e alugar seu imóvel. Atendimento especializado e assessoria completa.',
@@ -55,8 +58,8 @@ const imoveis: Imovel [] = [
         title=""
         sub-title=""
         cta-text="Quero encontrar meu imóvel!"
-        background-image="/imagens/hero_image.png"
-        background-image-mobile="/imagens/hero_image_mobile.png"
+        :background-image="asset('/imagens/hero_image.png')"
+        :background-image-mobile="asset('/imagens/hero_image_mobile.png')"
     />
     <SectionsProblema
         title="Cansado de perder oportunidades no mercado imobiliário?"
@@ -83,7 +86,7 @@ const imoveis: Imovel [] = [
         title="Conheça seu corretor."
         nome="Rômulo Cordeiro Galeno"
         creci="CRECI - 0125554"
-        foto="/imagens/imagem_pessoal.png"
+        :foto="asset('/imagens/imagem_pessoal.png')"
         descricao="Conectando pessoas ao imóvel certo, com atendimento próximo e transparente do início ao fim."
 
     />

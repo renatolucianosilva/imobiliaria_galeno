@@ -7,13 +7,16 @@ export default defineNuxtConfig({
     provider: 'none'
   },
   nitro:{
-    preset:'static'
+    preset:'vercel-static'
   },
   app:{
     head:{
       htmlAttrs:{
         lang: 'pt-BR'
-      }
+      },
+      link:[
+        { rel: 'icon', type: 'image/png', href: `${(process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, '')}/imagens/icone_fastcode.png` }
+      ]
     }
   }
 })
