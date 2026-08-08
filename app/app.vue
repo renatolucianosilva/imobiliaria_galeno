@@ -11,27 +11,27 @@ useSeoMeta({
 <template>
   <div>
     <SectionsHero
-      title="Título de impacto da sua LP"
-      sub-title="Uma frase curta explicando a proposta de valor"
-      cta-text="Quero minha LP"
-      background-image="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&q=80"
-      background-image-mobile="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1200&fit=crop&crop=entropy&q=80"
+      title=""
+      sub-title=""
+      cta-text="Quero encontrar meu imóvel!"
+      background-image="/imagens/hero_image.png"
+      background-image-mobile="/imagens/hero_image_mobile.png"
     />
     <SectionsProblema
-        title="Por que sua landing page atual nao converte?"
+        title="Cansado de perder oportunidades no mercado imobiliário?"
         :items="[
-            'Site Lento perde clique de anúncio pago',
-            'Sem prova social, visitane não confia',
-            'CTA confuso não direciona pra ação nenhuma'
-        ]"
+          'Seu imóvel está anunciado mas não gera visitas?',
+          'Busca o lar ideal, mas perde tempo com sites desatualizados?',
+          'Processo de venda ou locação lento e cheio de burocracia?'
+      ]"
     />
     <SectionsSolucao
-        title="Como Resolvemos isso para você?"
+        title="A solução completa para o seu negócio imobiliário"
         :pilares="[
-            { icone: '⚡', titulo: 'Performance', descricao: 'Carregamento em segundos' },
-            { icone: '🎯', titulo: 'Conversão', descricao: 'Estrutura pensada pra transformar clique em cliente' },
-            { icone: '📱', titulo: 'Mobile First', descricao: 'Otimizada pra quem chega via anúncio no celular' },
-  ]"
+          { icone: '🔑', titulo: 'Compra & Venda', descricao: 'Anúncios de alto impacto que conectam proprietários a compradores qualificados' },
+          { icone: '🏠', titulo: 'Locação Ágil', descricao: 'Processo simplificado e seguro para proprietários e inquilinos' },
+          { icone: '🚀', titulo: 'Gestão Imobiliária', descricao: 'Atendimento especializado para transformar seu patrimônio em renda ou lar' },
+      ]"
     />
 
     <SectionsProvaSocial
